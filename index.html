@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Milena ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Quicksand',sans-serif;
+}
+
+body{
+background:linear-gradient(180deg,#ffd6e7,#fff5fa);
+overflow-x:hidden;
+color:#ff4d8d;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-size:4rem;
+animation:float 3s infinite ease-in-out;
+}
+
+.hero p{
+font-size:1.3rem;
+margin-top:10px;
+}
+
+.btn{
+margin-top:30px;
+padding:15px 30px;
+border:none;
+border-radius:30px;
+background:#ff7eb5;
+color:white;
+font-size:1rem;
+cursor:pointer;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+}
+
+section{
+padding:60px 20px;
+}
+
+.card{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:30px;
+box-shadow:0 10px 30px rgba(255,105,180,.2);
+}
+
+h2{
+margin-bottom:20px;
+text-align:center;
+}
+
+#contador{
+font-size:1.6rem;
+font-weight:bold;
+text-align:center;
+}
+
+.galeria{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:15px;
+margin-top:20px;
+}
+
+.galeria img{
+width:100%;
+height:280px;
+object-fit:cover;
+border-radius:20px;
+transition:.4s;
+cursor:pointer;
+}
+
+.galeria img:hover{
+transform:scale(1.05);
+}
+
+.carta{
+font-size:1.2rem;
+line-height:2;
+text-align:center;
+}
+
+footer{
+text-align:center;
+padding:40px;
+font-size:1.2rem;
+}
+
+.heart{
+position:fixed;
+top:-20px;
+pointer-events:none;
+animation:fall linear forwards;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+@keyframes float{
+50%{
+transform:translateY(-10px);
+}
+}
+
+.popup{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.7);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.popup-content{
+background:white;
+padding:30px;
+border-radius:25px;
+max-width:500px;
+text-align:center;
+}
+
+.popup-content h3{
+margin-bottom:15px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="hero">
+<h1>💖 Milena 💖</h1>
+
+<p>
+Feliz Dia dos Namorados, meu amor!
+</p>
+
+<button class="btn" onclick="document.getElementById('carta').scrollIntoView({behavior:'smooth'})">
+Abrir surpresa ❤️
+</button>
+</div>
+
+<section>
+<div class="card">
+<h2>⏳ Nosso Tempo Juntos</h2>
+<div id="contador"></div>
+</div>
+</section>
+
+<section id="carta">
+<div class="card">
+<h2>💌 Carta Para Você</h2>
+
+<p class="carta">
+
+Feliz dia dos namorados pra gente meu amor,
+eu amo te amar, eu te vivo! ❤️
+
+<br><br>
+
+Desde 17/03/2025 cada dia ficou mais especial.
+
+Obrigado por todas as risadas,
+pelos momentos felizes,
+pelas conversas e por ser essa pessoa incrível.
+
+<br><br>
+
+Você faz meus dias ficarem melhores
+e eu sou muito feliz por ter você comigo.
+
+<br><br>
+
+Eu te amo hoje,
+amanhã
+e todos os dias que vierem. 💕
+
+</p>
+
+</div>
+</section>
+
+<section>
+<div class="card">
+<h2>📸 Fotos que me lembram você</h2>
+
+<div class="galeria">
+
+<img src="foto1.jpeg">
+<img src="foto2.jfif">
+<img src="foto3.jfif">
+<img src="foto4.jfif">
+<img src="foto5.jpeg">
+<img src="foto6.jpeg">
+
+
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="card" style="text-align:center;">
+<h2>🎵 Nossa música</h2>
+
+<button class="btn"
+onclick="window.open('https://www.youtube.com/watch?v=uYHNdTPV7pM&list=RDuYHNdTPV7pM&start_radio=1')">
+Clique Aqui ❤️
+</button>
+
+<br><br>
+
+<button class="btn"
+onclick="document.querySelector('.popup').style.display='flex'">
+Clique aqui ❤️
+</button>
+
+</div>
+</section>
+
+<footer>
+Feito com muito amor por Igor ❤️
+</footer>
+
+<div class="popup">
+<div class="popup-content">
+<h3>💖 Surpresa 💖</h3>
+
+<p>
+Milena, você é meu lugar favorito no mundo.
+Obrigado por existir.
+❤️
+</p>
+
+<br>
+
+<button class="btn"
+onclick="document.querySelector('.popup').style.display='none'">
+Fechar
+</button>
+
+</div>
+</div>
+
+<script>
+
+const inicio = new Date("2025-03-17");
+
+function atualizarContador(){
+
+const agora = new Date();
+const diferenca = agora - inicio;
+
+const dias = Math.floor(diferenca/(1000*60*60*24));
+
+const horas = Math.floor(
+(diferenca/(1000*60*60))%24
+);
+
+const minutos = Math.floor(
+(diferenca/(1000*60))%60
+);
+
+const segundos = Math.floor(
+(diferenca/1000)%60
+);
+
+document.getElementById("contador").innerHTML=
+`${dias} dias ❤️ ${horas} horas 💕 ${minutos} minutos 💖 ${segundos} segundos`;
+
+}
+
+setInterval(atualizarContador,1000);
+atualizarContador();
+
+function criarCoracao(){
+
+const heart=document.createElement("div");
+
+heart.classList.add("heart");
+heart.innerHTML="💖";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*25+15)+"px";
+heart.style.animationDuration=(Math.random()*4+5)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},9000);
+
+}
+
+setInterval(criarCoracao,250);
+
+</script>
+
+</body>
+</html>
